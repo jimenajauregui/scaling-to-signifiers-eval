@@ -1,0 +1,20 @@
+# macOS & IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Large raw/processed data files (fetched via script)
+data/raw/*.csv
+data/processed/*.csv
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
