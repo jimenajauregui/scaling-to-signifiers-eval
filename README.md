@@ -1,5 +1,5 @@
-# Disentangling Model Scale, Semiotic Framing, and Topic Vulnerability in Human-AI Persuasion
-### A Hierarchical Bayesian & Multilevel GLM Evaluation of Online Persuasion RCTs
+# From Scaling to Signifiers: Manufacturing Enunciative Authority in Human-AI Persuasion
+### A Hierarchical Bayesian & Multilevel Mixed-Effects GLM Evaluation of Frontier Models, Deceptive Framing, and Topic Susceptibility
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/)
 [![Statsmodels](https://img.shields.io/badge/Multilevel_GLMs-statsmodels-orange.svg)](https://www.statsmodels.org/)
