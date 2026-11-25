@@ -1,0 +1,4 @@
+Evaluator_Specification,Includes_Baseline_Stance,Includes_Claim_Random_Effects,Trial_Correlation_r,Variance_Explained_R2 (%),RMSE_Likert_Points
+1. Surface Text-Only Proxy (Authority + Numeric + Length),No,No,0.0414,0.17,
+2. Fixed-Effects GLM (Model + Prompt + Semiotics + Baseline Stance),Yes,No,0.1839,3.38,0.8765
+3. Full Hierarchical Mixed-Effects GLM (+ Claim Random Intercepts),Yes,Yes,0.2769,7.67,0.8576
