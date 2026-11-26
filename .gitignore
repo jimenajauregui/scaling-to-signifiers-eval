@@ -19,6 +19,7 @@ data/processed/*.csv
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
 
-# Local private study notes (do not push to GitHub)
-docs/METHODS_AND_FORMULAS_GUIDE.md
+# Local private study notes, CVs, and logos (do not push to public project GitHub)
+docs/
+
 
