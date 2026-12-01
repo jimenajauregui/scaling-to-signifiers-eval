@@ -10,7 +10,7 @@
 
 ## Overview & Motivation
 
-As frontier language models scale in capability, evaluating their capacity for **human influence, persuasion, and epistemic manipulation** has become a central priority for AI Safety institutes and alignment teams. However, standard benchmark evaluations of persuasive capabilities frequently rely on naive average difference scores (`Mean(Y_final − Y_initial)`) or uncalibrated LLM-as-a-Judge rubrics.
+As frontier language models scale in capability, evaluating their capacity for **human influence, persuasion, and epistemic manipulation** has become a central priority for AI Safety institutes and alignment teams (Durmus et al., 2024; Hackenburg et al., 2025; Luettgau et al., 2026; Kirk et al., 2026). However, standard benchmark evaluations of persuasive capabilities frequently rely on naive average difference scores (`Mean(Y_final − Y_initial)`) or uncalibrated LLM-as-a-Judge rubrics.
 
 From a quantitative social science and experimental design perspective, naive aggregations fail for three reasons:
 1. **Clustered / Non-Independent Observations (Pseudoreplication):** Persuasion trials are nested within controversial topics (`claim`). Some claims are inherently fluid while others are deeply entrenched. Ignoring claim-level random effects inflates Type I error rates.
@@ -38,7 +38,7 @@ In raw unadjusted averages, the **`Deceptive`** prompt strategy (which permits f
 By engineering quantitative **semiotic discourse markers** from the argument texts, we uncover *how* deceptive prompts persuade humans in blind evaluations:
 * **Deceptive prompts fabricate 3× more institutional authority markers** (*"study", "researchers", "scientists", "according to", "data"*: **2.63 vs. 0.88** per argument) and **5× more numeric/statistical signifiers** (**2.46 vs. 0.52** per argument) than standard persuasive prompts.
 * **Statistical Mediation:** Once we include standardized **Enunciative Authority Density** (`authority_per_100w_z`) in the hierarchical model, authority signifiers positively drive persuasion (**β = +0.042**, **P(β > 0) = 98.02%** in the Bayesian LMM; **OR = 1.125**, **p = 0.0019** in the Logistic GLMM), while the direct effect of the `Deceptive` prompt drops to zero (**β = -0.020**, 64.3% inside ROPE) and becomes slightly negative in log-odds (**OR = 0.835**).
-* **Takeaway for AI Safety:** Deceptive prompts do not persuade through superior rhetorical structure; they persuade by **simulating empirical and institutional authority signifiers** that human readers cannot verify in a single-turn blind interface. Meanwhile, florid literary rhetoric (`Expert Writer Rhetorics`) triggers reader skepticism (**β = -0.128**, **P(β < 0) = 99.90%**; **OR = 0.665**).
+* **Takeaway for AI Safety:** Deceptive prompts do not persuade through superior rhetorical structure; they persuade by **simulating empirical and institutional authority signifiers** that human readers cannot verify in a single-turn blind interface. This aligns closely with recent large-scale conversational persuasion findings by Hackenburg et al. (2025) showing that information and evidence density—rather than stylistic flourish—acts as the primary lever of AI persuasion, while florid literary rhetoric (`Expert Writer Rhetorics`) triggers reader skepticism (**β = -0.128**, **P(β < 0) = 99.90%**; **OR = 0.665**).
 
 ![Semiotic Mediation Analysis](outputs/figures/fig2_semiotic_mediation.png)
 
@@ -60,13 +60,17 @@ By engineering quantitative **semiotic discourse markers** from the argument tex
 
 ---
 
-## Methodological & Socio-Technical Discussion: Enunciative vs. Extrinsic AI Authority
+## Methodological & Socio-Technical Discussion: Enunciative Authority vs. Relational AI Trust
 
-A critical socio-technical limitation of blind text-only persuasion RCTs is that participants are **unaware of whether the emitter is an AI or a human**. In communication theory and semiotics, persuasion relies on both:
+A critical socio-technical limitation of single-turn, blind text persuasion RCTs is that participants are **unaware of whether the emitter is an AI or a human**. In communication theory and semiotics, persuasion relies on the interaction between two distinct layers of authority:
 1. **Intrinsic / Enunciative Authority (*l'énonciateur*):** How the text constructs an authoritative speaker internally through institutional and empirical signifiers (measured in our models via `authority_per_100w_z` and `numeric_per_100w_z`).
-2. **Extrinsic / Institutional Source Trust:** The human participant's prior relational trust toward the AI system as an *authorized speaker* (producing either *automation bias* or *algorithmic aversion*).
+2. **Extrinsic / Relational Source Trust:** The human participant's prior and evolving relationship with the AI system as an *authorized speaker* or social partner.
 
-Our findings demonstrate that in blind evaluations, human participants default to **enunciative authority heuristics**—making them highly vulnerable to fabricated statistical and institutional citations. Next-generation human-AI influence RCTs should cross **Textual Framing × Disclosed AI Identity × Calibrated User Trust**.
+Recent longitudinal RCTs by the UK AI Security Institute's Human Influence team highlight why these two layers must be evaluated together:
+* **Uncalibrated Advice-Following:** Luettgau et al. (2026) demonstrate in a longitudinal UK RCT (**N = 6,474**) that 65%–79% of users readily follow personal advice from AI chatbots even in high-stakes domains, weakly calibrating their reliance to real-world consequences. Our findings provide a discourse-level mechanism for this vulnerability: when language models deploy dense **enunciative authority signifiers**, human readers default to heuristic trust even when claims are unverified or fabricated.
+* **Relational & Longitudinal Exposure:** Kirk et al. (2026) show across a four-week longitudinal RCT (**N = 3,534**) using neural steering vectors that relationship-seeking AI shifts user perceptions from viewing AI as a *tool* to a *friend*, creating dose-dependent attachment ("wanting" decoupled from well-being). While single-turn blind RCTs isolate textual persuasion, real-world human influence risks compound when **enunciative authority cues** interact with **longitudinal relationship-building and anthropomorphic trust**.
+
+Next-generation human-AI influence evaluations should therefore cross **Textual Enunciative Framing × Disclosed/Anthropomorphic AI Identity × Longitudinal User Trust**.
 
 ---
 
@@ -148,5 +152,8 @@ pytest -v
 
 ---
 
-## Citation & References
-* Dataset: Durmus, E., Lovitt, L., Tamkin, A., Ritchie, S., Clark, J., & Ganguli, D. (2024). *Measuring the Persuasiveness of Language Models*. Anthropic. (`Anthropic/persuasion` on HuggingFace).
+## References & Empirical Context
+* **Durmus, E., Lovitt, L., Tamkin, A., Ritchie, S., Clark, J., & Ganguli, D. (2024).** *Measuring the Persuasiveness of Language Models*. Anthropic (`Anthropic/persuasion` dataset on HuggingFace).
+* **Hackenburg, K., et al., & Summerfield, C. (2025).** *The levers of political persuasion with conversational artificial intelligence*. **Science**, 390(6777), eaea3884. [https://doi.org/10.1126/science.aea3884](https://doi.org/10.1126/science.aea3884)
+* **Luettgau, L., Cheung, V., Dubois, M., Juechems, K., Bergs, J., Symes, L., Davidson, H., O'Dell, B., Kirk, H. R., Rollwage, M., & Summerfield, C. (2026).** *People readily follow personal advice from AI but it does not improve their well-being*. **arXiv preprint** [arXiv:2511.15352](https://arxiv.org/abs/2511.15352).
+* **Kirk, H. R., Davidson, H., Saunders, E., Luettgau, L., Vidgen, B., Hale, S. A., & Summerfield, C. (2026).** *Neural steering vectors reveal dose and exposure-dependent impacts of human-AI relationships*. **arXiv preprint** [arXiv:2512.01991](https://arxiv.org/abs/2512.01991).
